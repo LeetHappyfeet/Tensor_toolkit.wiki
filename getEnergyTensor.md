@@ -1,4 +1,4 @@
-Let's break down the `getEnergyTensor.py` file to understand its functionality and ensure that everything is clear and correctly implemented.
+The function `getEnergyTensor` takes a metric tensor, verifies it, optionally converts it for GPU computation, computes the stress-energy tensor using finite difference methods, and returns the results in a structured format.
 
 ### Overview of `getEnergyTensor.py`
 This script defines a function `getEnergyTensor` that converts a metric tensor into a stress-energy tensor. The function provides options for GPU computation and different orders of finite difference methods.
@@ -78,6 +78,3 @@ def getEnergyTensor(metric, tryGPU=False, diffOrder='fourth'):
     return energy
 ```
 - Creates a dictionary representing the stress-energy tensor with relevant details such as type, tensor components, coordinates, index type, finite difference order, metric name, and the current date.
-
-### Summary
-The function `getEnergyTensor` takes a metric tensor, verifies it, optionally converts it for GPU computation, computes the stress-energy tensor using finite difference methods, and returns the results in a structured format.
