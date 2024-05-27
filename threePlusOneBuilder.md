@@ -17,3 +17,13 @@ threePlusOneBuilder, is designed to construct a metric tensor for a 3+1 decompos
     Return: If the metric tensor passes all checks, it is returned as a dictionary.
 
 This function ensures that the constructed metric tensor satisfies necessary criteria and provides logging to aid in debugging and understanding the process.
+
+In the context of general relativity and the specific implementation in threePlusOneBuilder, alpha, beta, and gamma are components of the 3+1 decomposition of the metric tensor. Here's what each of them represents:
+
+    Alpha (α): Alpha represents the lapse function, denoted as α. It describes the rate at which proper time advances along a given coordinate time direction. In simpler terms, it characterizes the stretching or compression of time intervals.
+
+    Beta (β): Beta represents the shift vector, denoted as β<sup>i</sup>. It describes the spatial displacement of coordinate lines from one hypersurface of constant coordinate time to another. In other words, it characterizes how spatial coordinates change as time progresses.
+
+    Gamma (γ): Gamma represents the spatial metric, denoted as γ. It describes the spatial geometry of the hypersurfaces of constant coordinate time. In essence, it characterizes the spatial distances and angles between points in space.
+
+In the context of the 3+1 decomposition of the metric tensor, these components are used to represent spacetime geometry in a way that facilitates numerical simulations, especially in the study of phenomena like gravitational waves, black holes, and cosmology. The threePlusOneBuilder function constructs the full metric tensor using these components based on the chosen coordinate system and spacetime geometry.
