@@ -1,29 +1,19 @@
-The `threePlusOneBuilder.py` module is responsible for constructing the metric tensor from the lapse rate (`alpha`), covariant shift vector (`beta`), and covariant spatial term (`gamma`) components in the 3+1 decomposition. Here's a breakdown of its functionality:
+threePlusOneBuilder, is designed to construct a metric tensor for a 3+1 decomposition of spacetime given the lapse rate (alpha), shift vector (beta), and spatial term (gamma). Let's break down the function step by step:
 
-1. **Imports and Configuration**:
-   - The module imports NumPy for array operations and logging for error reporting. It also defines a function `is_symmetric` to check the symmetry of a tensor.
+    Logging Initialization: It sets up logging to output information at the INFO level.
 
-2. **Dimension Checks**:
-   - The module verifies the dimensions of the input arrays (`alpha`, `beta`, `gamma`) to ensure they match each other.
+    Input Data Inspection: It logs the shapes of alpha, beta, and each component of gamma to provide insight into the dimensions of the input data.
 
-3. **Matrix Inversion**:
-   - For each `gamma` component, the module calculates its determinant and checks for singular matrices. If a matrix is singular, it uses the pseudoinverse instead of the inverse.
+    Gamma Calculation: It calculates the inverse or pseudoinverse of each component of gamma based on their determinants. If a component's determinant is below the threshold, indicating singularity, it issues a warning and uses the pseudoinverse instead. It also logs the condition number of each component to assess the stability of the inversion process.
 
-4. **Calculation of \( \beta^i \)**:
-   - The contravariant shift vector \( \beta^i \) is computed using the covariant shift vector \( \beta_i \) and the inverse spatial metric \( \gamma^{ij} \).
+    Metric Tensor Construction: It constructs the components of the metric tensor based on the provided data. It calculates the time-time component first (metricTensor[(1, 1)]) using the provided data. Then, it constructs the time-space components (metricTensor[(1, i)] and metricTensor[(i, 1)]) using the shift vector (beta). Finally, it constructs the space-space components (metricTensor[(i, j)]) using the spatial term (gamma).
 
-5. **Construction of the Metric Tensor**:
-   - The metric tensor components are constructed using the 3+1 components. Specifically:
-     - The \( (1,1) \) component is constructed from \( -\alpha^2 \) and contributions from \( \beta^i \).
-     - Off-diagonal components \( (1,i) \) and \( (i,1) \) are set equal to the contravariant shift vector components \( \beta^i \).
-     - The remaining components \( (i,j) \) are set equal to the spatial metric components \( \gamma^{ij} \).
+    Logging Metric Tensor: It logs the constructed metric tensor to provide visibility into its components.
 
-6. **Logging and Verification**:
-   - The constructed metric tensor is logged for debugging purposes before verification.
-   - The module verifies the symmetry of the metric tensor and checks if it satisfies the signature criteria using the `verifyTensor` function from `verifyTensor.py`.
+    Symmetry Verification: It checks if the constructed metric tensor is symmetric using the is_symmetric() function. If the tensor is not symmetric, an error is logged, and a ValueError is raised.
 
-7. **Return**:
-   - If the constructed metric tensor passes verification, it is returned as a dictionary containing tensor components.
-   - If any error occurs during construction or verification, it is logged and a `ValueError` is raised.
+    Tensor Verification: It verifies the metric tensor using the verifyTensor() function. If the tensor fails verification, an error is logged, and a ValueError is raised.
 
-Overall, this module provides a robust mechanism for building the metric tensor from its 3+1 components, ensuring numerical stability and correctness through verification steps.
+    Return: If the metric tensor passes all checks, it is returned as a dictionary.
+
+This function ensures that the constructed metric tensor satisfies necessary criteria and provides logging to aid in debugging and understanding the process.
